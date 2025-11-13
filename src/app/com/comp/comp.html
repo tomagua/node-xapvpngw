@@ -5,15 +5,18 @@
      src="https://www.retarus.com/blog/es/wp-content/uploads/sites/26/2024/05/shutterstock_1086090842.png" 
      alt="Banner" />
 
-  <h2>Buscar Pagina</h2>
-  <input [(ngModel)]="nombre" placeholder="Ej:" />
-  <button (click)="buscarPagina()">Buscar</button>
+     <h2>Buscar</h2>
 
-  <div *ngIf="pagina">
-    <h3>{{pagina.name}}</h3>
-    <img [src]="pagina.sprites.front_default" alt="{{pagina.name}}" />
-
-  </div>
-
-  <p *ngIf="error" style="color: red">no encontrado 😢</p>
-</div>
+     <input [(ngModel)]="nombre" placeholder="Ej: goku" />
+     <button (click)="buscarPagina()">Buscar</button> 
+   
+     <div *ngIf="pagina">
+       <h3>{{ sayan.name}}</h3>
+       <img [src]="dragonball.sprites.front_default" alt="{{ pokemon.name }}" />
+       <p><strong>Nombre:</strong> {{ dragonball.name }}</p>
+       <p><strong>Raza:</strong> {{ dragonball.race }}</p>
+     </div>
+   
+     <p *ngIf="error" style="color: red">no encontrado 😢</p>
+   </div>
+   

@@ -3,26 +3,30 @@ import { PaginaService } from '../../ejercicio/test';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
+
 @Component({
   selector: 'app-comp',
   templateUrl: './comp.html',
   styleUrl: './comp.css',
   imports: [CommonModule, FormsModule],
 })
-export class Comp {
+
+export class comp {
   nombre: string = '';
-  pagina: any = null;
+  dragonball: any = null;
   error: boolean = false;
-  buscarPaginaService: any;
-  paginaService: any;
 
-  constructor() {}
+  constructor(private paginaService: PaginaService) {}
 
-  buscarPagina() {
-    this.paginaService.getPagina(this.nombre).subscribe({
+  buscarDragonball() {
+    this.paginaService.getDragonball().subscribe({
       next: (data: any) => {
-        this.pagina = data;
+        this.dragonball = data;
         this.error = false;
+      },
+      error: () => {
+        this.dragonball = null;
+        this.error = true;
       },
     });
   }

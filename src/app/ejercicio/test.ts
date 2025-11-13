@@ -6,7 +6,10 @@ import { Observable } from 'rxjs';
   providedIn: 'root',
 })
 export class PaginaService {
-  private apiUrl = 'https://web.dragonball-api.com/';
+  getDragonball() {
+    throw new Error('Method not implemented.');
+  }
+  private apiUrl = 'https://dragonball-api.com/api/characters/1';
 
   constructor(private http: HttpClient) {}
 

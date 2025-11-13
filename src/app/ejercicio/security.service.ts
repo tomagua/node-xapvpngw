@@ -5,8 +5,8 @@ import { Observable } from 'rxjs';
 @Injectable({
   providedIn: 'root',
 })
-export class PokemonService {
-  private apiUrl = 'https://www.dragonball-api.com/api/';
+export class PaginaService {
+  private apiUrl = '';
 
   constructor(private http: HttpClient) {}
 
