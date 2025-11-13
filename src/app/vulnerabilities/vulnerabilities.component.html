@@ -1,0 +1,15 @@
+<div class="vuln-container">
+  <h1 class="main-title">Aye Cybersecurity</h1>
+  <h2>Vulnerabilidades recientes</h2>
+  <div *ngIf="loading" class="info">Cargando vulnerabilidades...</div>
+  <div *ngIf="error" class="error">{{ error }}</div>
+  <div class="grid" *ngIf="!loading && vulnerabilities.length">
+    <div class="card" *ngFor="let vuln of vulnerabilities">
+      <h3>{{ vuln.title || vuln.cve || vuln.name || vuln.id }}</h3>
+      <div class="meta">{{ vuln.product || vuln.package || vuln.repository || 'Producto no especificado' }}</div>
+      <div class="desc">{{ vuln.description || vuln.summary || vuln.body || 'Sin descripción disponible.' }}</div>
+      <a *ngIf="vuln.url || vuln.html_url || vuln.cve_link" [href]="vuln.url || vuln.html_url || vuln.cve_link" target="_blank">Ver detalle</a>
+    </div>
+  </div>
+  <div *ngIf="!loading && vulnerabilities.length===0" class="info">No se encontraron vulnerabilidades.</div>
+</div>
